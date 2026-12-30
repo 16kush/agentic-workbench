@@ -57,8 +57,26 @@ Screenshots below are captured from a local sandbox running on synthetic demo da
 | --- | --- |
 | ![Usage](media/session-manager-usage.png) | ![Skills](media/session-manager-skills.png) |
 
-## Running Tests
+## Quick Verification
+
+From the repo root:
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+Trimmed output from a real run:
+
+```text
+test_anonymize_is_deterministic_with_seed_and_reversible (test_anonymize_rank.TestAnonymizeRank.test_anonymize_is_deterministic_with_seed_and_reversible) ... ok
+test_prepare_brief_redacts_external_pii_and_secrets (test_cross_check.TestCrossCheck.test_prepare_brief_redacts_external_pii_and_secrets) ... ok
+test_external_masks_email_and_phone (test_redact.TestRedact.test_external_masks_email_and_phone) ... ok
+test_valid_and_missing_citations (test_verify_citations.TestVerifyCitations.test_valid_and_missing_citations) ... ok
+...
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
+```
+
+The tests import these scripts: [`anonymize_rank.py`](src/council/anonymize_rank.py), [`cross_check.py`](src/cross_check.py), [`redact.py`](src/redact.py), and [`verify_citations.py`](src/council/verify_citations.py).
