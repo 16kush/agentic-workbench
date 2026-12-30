@@ -38,7 +38,7 @@ flowchart LR
 Beyond the runnable scripts above, this workbench documents the production patterns from my daily multi-CLI setup (Claude Code, Gemini CLI, and Antigravity CLI):
 
 - **Unified Permission Policy Compiler & Pre-Tool Hook:** One declarative `permissions.json` compiled into each CLI's native settings format, paired with a pre-tool hook that enforces one simple command per call and blocks destructive operations (`git push`, `sudo`, compound chains, unapproved remote writes).
-- **OS-Level Sandbox & Redaction Hooks:** AppArmor profile confining secondary CLIs to read-only repository access, plus `redact.py` hooks stripping tokens, passwords, emails, and phone numbers before tool outputs or external prompts leave the machine.
+- **Redaction Hooks:** `redact.py` hooks stripping tokens, passwords, emails, and phone numbers before tool outputs or external prompts leave the machine.
 - **7 Tiered Subagents & Depth-1 Delegation:** Specialized read-only, verification, and audit agents bound to relative capability tiers (`fast`, `balanced`, `reasoning`, `cross-vendor`) with depth-1 delegation so the coordinator verifies every claim.
 - **Context Lifecycle & Session Observability:** Live statusline token-budget thresholds (100k warning / 150k handoff prompt), structured `context.md` handoffs, per-turn auto-commit with scope consolidation, and redacted background session naming.
 - **Progressive-Disclosure Skills, Evals & Static Analysis:** 17+ modular skills loaded on demand with trigger evals and contract tests, paired with custom `ast-grep` structural rules and a changed-lines-only formatter.
@@ -57,8 +57,26 @@ Screenshots below are captured from a local sandbox running on synthetic demo da
 | --- | --- |
 | ![Usage](media/session-manager-usage.png) | ![Skills](media/session-manager-skills.png) |
 
-## Running Tests
+## Quick Verification
+
+From the repo root:
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+Trimmed output from a real run:
+
+```text
+test_anonymize_is_deterministic_with_seed_and_reversible (test_anonymize_rank.TestAnonymizeRank.test_anonymize_is_deterministic_with_seed_and_reversible) ... ok
+test_prepare_brief_redacts_external_pii_and_secrets (test_cross_check.TestCrossCheck.test_prepare_brief_redacts_external_pii_and_secrets) ... ok
+test_external_masks_email_and_phone (test_redact.TestRedact.test_external_masks_email_and_phone) ... ok
+test_valid_and_missing_citations (test_verify_citations.TestVerifyCitations.test_valid_and_missing_citations) ... ok
+...
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
+```
+
+The tests import these scripts: [`anonymize_rank.py`](src/council/anonymize_rank.py), [`cross_check.py`](src/cross_check.py), [`redact.py`](src/redact.py), and [`verify_citations.py`](src/council/verify_citations.py).
