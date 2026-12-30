@@ -20,9 +20,3 @@ prompt-injected model cannot bypass them.
 - Enforce shell-command discipline via a pre-tool hook (`policy.py`): one simple
   command per call, blocking `git push`, `sudo`, compound `;`/`&&` chains, and
   unapproved remote writes.
-
-## 3. OS-Level Sandbox Boundaries
-
-- Run secondary/experimental CLIs inside an AppArmor profile that grants
-  read-only access to code checkouts and blocks writes outside designated scratch
-  and work directories.

@@ -38,7 +38,7 @@ flowchart LR
 Beyond the runnable scripts above, this workbench documents the production patterns from my daily multi-CLI setup (Claude Code, Gemini CLI, and Antigravity CLI):
 
 - **Unified Permission Policy Compiler & Pre-Tool Hook:** One declarative `permissions.json` compiled into each CLI's native settings format, paired with a pre-tool hook that enforces one simple command per call and blocks destructive operations (`git push`, `sudo`, compound chains, unapproved remote writes).
-- **OS-Level Sandbox & Redaction Hooks:** AppArmor profile confining secondary CLIs to read-only repository access, plus `redact.py` hooks stripping tokens, passwords, emails, and phone numbers before tool outputs or external prompts leave the machine.
+- **Redaction Hooks:** `redact.py` hooks stripping tokens, passwords, emails, and phone numbers before tool outputs or external prompts leave the machine.
 - **7 Tiered Subagents & Depth-1 Delegation:** Specialized read-only, verification, and audit agents bound to relative capability tiers (`fast`, `balanced`, `reasoning`, `cross-vendor`) with depth-1 delegation so the coordinator verifies every claim.
 - **Context Lifecycle & Session Observability:** Live statusline token-budget thresholds (100k warning / 150k handoff prompt), structured `context.md` handoffs, per-turn auto-commit with scope consolidation, and redacted background session naming.
 - **Progressive-Disclosure Skills, Evals & Static Analysis:** 17+ modular skills loaded on demand with trigger evals and contract tests, paired with custom `ast-grep` structural rules and a changed-lines-only formatter.
